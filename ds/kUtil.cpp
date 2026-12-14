@@ -2,6 +2,8 @@
 #include <iostream> 
 #include <string> 
 #include <algorithm>
+#include "kList.h"
+
 constexpr int BASE_YEAR = 2015;
 constexpr int MINUTES_PER_YEAR = 535680;
 constexpr int MINUTES_PER_HOUR = 60;
@@ -150,6 +152,15 @@ int dateToIndex(const std::string& date) {
 
     return index;  
 }
+
+kList mergeSort(kList* target) {
+    kList copy = *target;
+    return copy;
+} 
+
+
+
+
 
 
     

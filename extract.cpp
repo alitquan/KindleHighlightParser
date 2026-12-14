@@ -227,6 +227,49 @@ int test6() {
     return 0;
 }
 
+
+int test7() {
+    kList book("Test Book");
+
+    // Create seven test highlights
+    for (int i = 1; i <= 7; i++) {
+        book.insertEnd(
+            "Highlight " + std::to_string(i),
+            "Highlight",
+            "10",
+            "100",
+            i,
+            "Test Timestamp"
+        );
+    }
+
+    std::vector<kList> result = book.splitList();
+
+    std::cout << "\n=== SPLIT TEST ===\n";
+
+    for (size_t i = 0; i < result.size(); i++) {
+        std::cout << "\n=== LIST " << i + 1 << " ===\n";
+
+        kNode* pointer = result[i].returnHead();
+        pointer = pointer ? pointer->getNext() : nullptr;
+
+        int counter = 0;
+
+        while (pointer != nullptr) {
+            std::cout << pointer->getBody() << std::endl;
+            std::cout << "Address: " << pointer << std::endl;
+
+            counter++;
+            pointer = pointer->getNext();
+        }
+
+        std::cout << "Total highlights: " << counter << std::endl;
+    }
+
+    return 0;
+}
+
+
 int main() {
-    test5();
+    test7();
 }

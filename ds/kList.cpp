@@ -1,15 +1,43 @@
 #include "kList.h" 
 #include <iostream>
 #include <string> 
+#include <vector>
 
 // create a new list that represent entries of a book
 kList::kList(std::string _title): 
-    title(_title),    
+    title(_title),
+    length(0),
     head(new kNode(_title)),
     tail(head),
     current(head){
         title = _title;
     }
+
+// copy constructor 
+kList::kList(const kList& other) {
+    // reset values
+    head = nullptr;
+    tail = nullptr;
+    length = 0; 
+
+    const kNode* iterator = other.head; 
+
+    while (iterator != nullptr) {
+        kNode* newNode = new kNode(*iterator);
+        newNode->setNext(nullptr);
+
+        if (head == nullptr) {
+            head = newNode;
+            tail = newNode; 
+        }
+        else {
+            tail->setNext(newNode);
+            tail = newNode;
+        } 
+        iterator = iterator->getNext();
+    }
+    length = other.length;
+}
 
 // void kList::insertEnd(std::string _body, std::string _type, std::string _page, std::string _loc, int _timeIndex, std::string _timestamp) {
 //     kNode* newNode = new kNode(_body, _page, _type, _loc, _timeIndex, _timestamp); 
@@ -40,6 +68,28 @@ void kList::insertEnd(
 
     std::cout << "Updated tail: " << tail << std::endl;
     std::cout << "=== INSERT COMPLETE ===\n" << std::endl;
+    length++;
+}
+
+
+void kList::insertEnd(const kNode* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    kNode* newNode = new kNode(*node);
+    newNode->setNext(nullptr);
+
+    if (head == nullptr) {
+        head = newNode;
+        tail = newNode;
+    }
+    else {
+        tail->setNext(newNode);
+        tail = newNode;
+    }
+
+    length++;
 }
 
 void kList::currentMove() {
@@ -83,8 +133,45 @@ void kList::printContents(){
 }
 
 
-std::string kList::returnTitle() {
+std::string kList::returnTitle() const {
     return head->getTitle();
+}
+
+kNode* kList::returnHead() {
+    return head;
+}
+
+int kList::returnLength() {
+    return length;
+} 
+
+std::vector <kList> kList::splitList() const {
+    std::vector <kList> retVal;
+    retVal.reserve(2);
+    int midpoint = length / 2; 
+    int counter = 0;
+    kList listOne = kList(returnTitle());
+    kList listTwo = kList(returnTitle());
+
+    kNode* pointer = head ? head->getNext() : nullptr;
+
+    while (pointer != nullptr) {
+        std::cout << pointer->toString() << std::endl; 
+
+        if (counter < midpoint) { 
+            listOne.insertEnd(pointer);
+        }
+        else { 
+            listTwo.insertEnd(pointer);
+        } 
+        counter++; 
+        pointer = pointer->getNext();
+    }
+
+    retVal.push_back(listOne);
+    retVal.push_back(listTwo);
+
+    return retVal;
 }
 
 kList::~kList() {

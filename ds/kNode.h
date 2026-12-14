@@ -31,7 +31,7 @@ class kNode {
     void setNext(kNode* _next);
 
     // return the next node 
-    kNode* getNext();
+    kNode* getNext() const;
 
     // return the passage from within the node
     std::string getBody() const;

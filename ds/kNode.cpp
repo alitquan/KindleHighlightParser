@@ -56,7 +56,8 @@ void kNode::setNext(kNode* _next) {
     next = _next; 
 }
 
-kNode* kNode::getNext() {
+
+kNode* kNode::getNext() const {
     return next; 
 } 
 

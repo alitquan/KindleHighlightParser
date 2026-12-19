@@ -33,7 +33,8 @@ class kList {
         kNode* returnHead();
         int returnLength(); 
         std::vector <kList> splitList () const;
-        void sort();
+        kList sort();
+        kList merge(kList one, kList two); 
         ~kList();
 };
 #endif 

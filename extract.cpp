@@ -201,33 +201,26 @@ int test2() {
 
 } 
 
+// can it read? 
 int test3() {
     readFile("tests/clippings1.txt");
     return 0;
 }
 
 
-int test5() {
-    AppInterface app;
-    kLot one = readFile("tests/clippings1.txt");
-    app.addLot(&one);
-    app.listLot();
-    cli terminal = cli(&app);
-    terminal.runcli();
-    return 0;
-}
-
+// run the command line 
 int test6() {
     AppInterface app;
     kLot one = readFile("tests/clippings1.txt");
     app.addLot(&one);
-    app.listLot();
+    // app.listLots();
     cli terminal = cli(&app);
     terminal.runcli();
     return 0;
 }
 
 
+// testing out the split functionality on kList 
 int test7() {
     kList book("Test Book");
 
@@ -247,7 +240,7 @@ int test7() {
 
     std::cout << "\n=== SPLIT TEST ===\n";
 
-    for (size_t i = 0; i < result.size(); i++) {
+    for (int i = 0; i < result.size(); i++) {
         std::cout << "\n=== LIST " << i + 1 << " ===\n";
 
         kNode* pointer = result[i].returnHead();
@@ -270,6 +263,126 @@ int test7() {
 }
 
 
+// Testing merge sort functionality on kList
+int test8() {
+    kList book("Test Book");
+
+    std::vector<int> indexes = {8, 3, 7, 1, 6, 2, 5, 4, 9};
+
+    for (int i : indexes) {
+        book.insertEnd(
+            "Highlight " + std::to_string(i),
+            "Highlight",
+            "10",
+            "100",
+            i,
+            "Test Timestamp"
+        );
+    }
+
+    std::cout << "\n=== MERGE SORT TEST ===\n";
+
+    // Display original list
+    std::cout << "\n=== ORIGINAL LIST ===\n";
+
+    kNode* pointer = book.returnHead();
+    pointer = pointer ? pointer->getNext() : nullptr;
+
+    while (pointer != nullptr) {
+        std::cout << pointer->getBody()
+                  << " | Time Index: " << pointer->timeIndex
+                  << " | Address: " << pointer << std::endl;
+
+        pointer = pointer->getNext();
+    }
+
+    // Execute merge sort
+    kList sorted = book.sort();
+
+    std::cout << "\n=== SORTED LIST ===\n";
+
+    pointer = sorted.returnHead();
+    pointer = pointer ? pointer->getNext() : nullptr;
+
+    int counter = 0;
+    bool isSorted = true;
+    bool correctValues = true;
+
+    while (pointer != nullptr) {
+        std::cout << pointer->getBody()
+                  << " | Time Index: " << pointer->timeIndex
+                  << " | Address: " << pointer << std::endl;
+
+        // Verify ascending order
+        if (pointer->getNext() != nullptr) {
+            if (pointer->timeIndex >
+                pointer->getNext()->timeIndex) {
+                isSorted = false;
+            }
+        }
+
+        // Verify expected value
+        if (pointer->timeIndex != counter + 1) {
+            correctValues = false;
+        }
+
+        counter++;
+        pointer = pointer->getNext();
+    }
+
+    // Verify that the original list is unchanged
+    bool originalUnchanged = true;
+    int originalCounter = 0;
+
+    pointer = book.returnHead();
+    pointer = pointer ? pointer->getNext() : nullptr;
+
+    while (pointer != nullptr) {
+        if (originalCounter >= indexes.size() ||
+            pointer->timeIndex != indexes[originalCounter]) {
+            originalUnchanged = false;
+        }
+
+        originalCounter++;
+        pointer = pointer->getNext();
+    }
+
+    originalUnchanged = originalUnchanged &&
+                        originalCounter == indexes.size();
+
+    bool correctLength = counter == indexes.size() &&
+                         sorted.returnLength() == indexes.size();
+
+    // Test results
+    std::cout << "\n=== TEST RESULTS ===\n";
+
+    std::cout << "Expected highlights: " << indexes.size() << "\n";
+    std::cout << "Actual highlights:   " << counter << "\n";
+
+    std::cout << "Correct length:     "
+              << (correctLength ? "PASS" : "FAIL") << "\n";
+
+    std::cout << "Ascending order:    "
+              << (isSorted ? "PASS" : "FAIL") << "\n";
+
+    std::cout << "Correct values:     "
+              << (correctValues ? "PASS" : "FAIL") << "\n";
+
+    std::cout << "Original unchanged: "
+              << (originalUnchanged ? "PASS" : "FAIL") << "\n";
+
+    bool passed = correctLength && isSorted &&
+                  correctValues && originalUnchanged;
+
+    std::cout << "\nMERGE SORT TEST: "
+              << (passed ? "PASS" : "FAIL") << std::endl;
+
+    return passed ? 0 : 1;
+}
+
+
 int main() {
     test7();
+    test8();
+    // test6();
 }

@@ -23,6 +23,7 @@ class kLot {
         void loadData();
         void listData();
         bool checkID(std::string _id);
+        std::string returnID();
 
         // adding a list with passages for each book. Ideally should be done alphabetically
         kList* addList(std::string); 

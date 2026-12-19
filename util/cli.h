@@ -15,6 +15,8 @@ class cli {
     public:
         cli(AppInterface* target); 
         int runcli();
+        void listCli(std::string arg1);
+        void sortListCli();
 
 };
 #endif

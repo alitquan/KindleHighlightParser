@@ -24,6 +24,10 @@ bool kLot::checkID(std::string _id) {
     return false;
 } 
 
+std::string kLot::returnID() {
+    return id;
+}
+
 // returns the list if it already exists 
 // returns pointer to new list if it doesn't exist
 kList* kLot::addList(std::string title) {

@@ -145,7 +145,7 @@ int kList::returnLength() {
     return length;
 } 
 
-std::vector <kList> kList::splitList() const {
+    std::vector <kList> kList::splitList() const {
     std::vector <kList> retVal;
     retVal.reserve(2);
     int midpoint = length / 2; 
@@ -173,6 +173,76 @@ std::vector <kList> kList::splitList() const {
 
     return retVal;
 }
+
+kList kList::sort() {
+    kList temp = kList(*this);
+    
+    std::vector<kList> halves = temp.splitList(); 
+    kList half1 = halves[0];
+    kList half2 = halves[1]; 
+
+    if(temp.returnLength() < 2) {
+        return temp; 
+    } 
+
+    if (half1.returnLength() < 2 && half2.returnLength() < 2 ) {
+        return merge(half1,half2);
+    }
+    else if (half1.returnLength() < 2) {
+        return merge (half1, half2.sort());
+
+    } 
+    else if (half2.returnLength() < 2) {
+        return merge (half1.sort(), half2);
+    }
+    else {
+        return merge(half1.sort(),half2.sort());
+    }
+    return temp; 
+}
+
+kList kList::merge(kList one, kList two) { 
+    kList temp = kList(head->getTitle());
+    kNode* oneIterator = one.returnHead(); 
+    kNode* twoIterator = two.returnHead(); 
+
+    // the head node doesn't contain data 
+    oneIterator = oneIterator ? oneIterator->getNext() : nullptr;
+    twoIterator = twoIterator ? twoIterator->getNext() : nullptr;
+
+    // this is used to append the other list 
+    kNode* finisher = nullptr;
+
+    while (oneIterator != nullptr && twoIterator != nullptr) {
+        if (oneIterator->timeIndex < twoIterator->timeIndex) {
+            temp.insertEnd(oneIterator); 
+            oneIterator = oneIterator->getNext();
+        } 
+        else {
+            temp.insertEnd(twoIterator); 
+            twoIterator = twoIterator->getNext(); 
+        }
+    } 
+
+    if (oneIterator != nullptr) {
+        finisher = oneIterator;
+        while(finisher != nullptr) {
+            temp.insertEnd(finisher);
+            finisher = finisher->getNext();
+        } 
+    }
+
+    if (twoIterator != nullptr) {
+        finisher = twoIterator;
+        while(finisher != nullptr) {
+            temp.insertEnd(finisher);
+            finisher = finisher->getNext();
+        } 
+    }
+
+    return temp;
+}
+
 
 kList::~kList() {
     kNode* current = head; 

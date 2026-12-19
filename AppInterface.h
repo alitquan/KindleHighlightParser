@@ -10,13 +10,17 @@ class AppInterface {
 
     private: 
         std::vector<kLot*> collections; 
-        kLot* currentLot;
-        kList* currentList;
+        kLot* currentLot = nullptr;
+        kList* currentList = nullptr;
 
 
     public:
-        void listLot();
+        void listLots();
         std::string getCurrentList();
+        std::string getCurrentLot();
+        void getAvailableLists(); 
+        void getAvailableLots(); 
+        bool isListLoaded();
         void addLot(kLot* new_lot);
         kLot* loadLot(std::string id);
         kList* loadList(std::string id);

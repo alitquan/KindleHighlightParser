@@ -22,13 +22,17 @@ class AppInterface {
         void listLots();
         std::string getCurrentList();
         std::string getCurrentLot();
+        kList* getCurrentListPtr();
+        kList* getModifiedListPtr();
         void getAvailableLists(); 
         void getAvailableLots(); 
+        void getModifiedLists();
         bool isListLoaded();
-        std::vector<kList*>& storeList (kList* target);
+        std::vector<kList*>& storeModifiedList(kList* target);
         void addLot(kLot* new_lot);
         kLot* loadLot(std::string id);
         kList* loadList(std::string id);
+        kList* loadList(int id);
         std::vector<kNode*> sortList(std::string id);
         int createFile(std::string filename);
         static void exportList(kList* choice); 

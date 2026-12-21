@@ -18,7 +18,11 @@ class cli {
         void loadCli(const std::vector<std::string>& tokens);
         void listCli(std::string arg1);
         void sortListCli();
+        void exportCli(const std::vector<std::string>& tokens);
+        
+        // TODO -- switch to tokens 
         void showCli(const std::string& arg1);
+        bool isInteger(const std::string& input);
 };
 #endif
 

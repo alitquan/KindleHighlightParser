@@ -11,6 +11,7 @@ class kList {
         kNode* tail;
         kNode* current;
         std::string title;
+        std::string details;
         int length;
 
     
@@ -27,6 +28,7 @@ class kList {
         void insertEnd(const kNode* node);
 
         std::string returnTitle() const;
+        std::string returnDetails() const;
         void currentMove();
         void traverseNode();
         void printContents();

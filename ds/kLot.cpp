@@ -54,6 +54,15 @@ kList* kLot::getList(std::string title) {
     return nullptr;
 }
 
+kList* kLot::getList(int index) {
+    if (index < 0 || index > klists.size()) {
+        throw std::out_of_range(
+            "Invalid list index: " + std::to_string(index)
+        );
+    } 
+    return klists[index]; 
+} 
+
 // diagnostic
 void kLot::printTitles() { 
     int titlePos = 0;

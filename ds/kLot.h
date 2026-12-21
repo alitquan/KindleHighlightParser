@@ -28,6 +28,7 @@ class kLot {
         // adding a list with passages for each book. Ideally should be done alphabetically
         kList* addList(std::string); 
         kList* getList(std::string); 
+        kList* getList(int index);
         // getting the output of quotes for each book
         void traverseList(int); 
         void locateList(std::string); 

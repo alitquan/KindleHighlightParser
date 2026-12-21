@@ -109,6 +109,9 @@ int cli::runcli() {
             else if (root_command == "load") { 
                loadCli(tokens); 
             } 
+            else if (root_command == "export") {
+                exportCli(tokens);
+            }
             else if(root_command == "sort") {
                 if (interface->isListLoaded())  {
                     sortListCli();
@@ -151,7 +154,9 @@ void cli::showCli(const std::string& arg1) {
         catch (const std::exception& e) {
             interface->print(e.what());
         }
-        
+    }
+    else if (arg1 == "modified" ) {
+        interface->getModifiedLists();
     }
     else if (arg1 == "list") {
         try {
@@ -185,7 +190,14 @@ void cli::loadCli(const std::vector<std::string>& tokens) {
 
         const std::string& selectedList = tokens[2];
 
-        interface->loadList(selectedList);
+        if (isInteger(selectedList)) {
+            int index = std::stoi(selectedList); 
+            interface->loadList(index);
+        } 
+        else { 
+            interface->loadList(selectedList);
+        }
+
 
         if (!interface->isListLoaded()) {
             interface->print("Invalid list name. Current list is null.");
@@ -212,10 +224,15 @@ void cli::sortListCli() {
     std::cout << "sortListCli() was called" << std::endl;
     if (interface->isListLoaded() == true) {
         std::cout << "Implement sorting next. " << std::endl; 
+        kList* copy = new kList(
+                interface->getCurrentListPtr()->sort()
+            );
+        interface->storeModifiedList(copy);
     } 
-    else {
-        std::cout << std::endl << "Select a list first. Hint: use the 'help' and 'load' commands for more info." << std::endl; 
 
+    else {
+        interface->print("Select a list first.");
+        interface->print("Hint: use the 'help' and 'load' commands for more info.");
     }
 }
 
@@ -248,11 +265,49 @@ void cli::listCli(std::string arg1) {
 
 }
 
+void cli::exportCli(const std::vector<std::string>& tokens) {
+    if (tokens.size() < 2) {
+        interface->print("More export args needed. Try 'modified' or 'current'");
+        return; 
+    }
+    std::string firstArg = tokens[1];
+    // TODO -- if user doesn't specify a modified title, export the most recent one 
+    // Other option -- export each one 
+    if (firstArg == "modified") {
+        interface->exportList(interface->getModifiedListPtr());
+        interface->print("You have exported the modified list.");
+    } 
+    else if (firstArg == "current") {
+        interface->exportList(interface->getCurrentListPtr());
+        interface->print("You have exported the current list.");
+    } 
+    else {
+        interface->print("Matching argument not found . Try 'modified' or 'current'");
+    } 
+}
+
+// TODO -- add a robust help option that gives commands for a successful run 
 void cli::helpCli() {
     std::cout << "\n========= AVAILABLE COMMANDS ===========\n";
     std::cout <<"  help | ?   : show help commands" << std::endl; 
     std::cout <<"  show : show the specified structure " << std::endl;
     std::cout <<"  list : show avilable options for the structure " << std::endl;
     std::cout <<"  load : load a structure" << std::endl; 
-    std::cout <<"  sort : sort a list if currently loaded \n\n\n"; 
+    std::cout <<"  sort : sort a list if currently loaded " << std::endl; 
+    std::cout <<"  export: load the selected list to exports dir \n\n\n"; 
+}
+
+bool cli::isInteger(const std::string& input) {
+    try {
+        std::size_t pos;
+        std::stoi(input, &pos);
+
+        return pos == input.size();
+    }
+    catch (const std::invalid_argument&) {
+        return false;
+    }
+    catch (const std::out_of_range&) {
+        return false;
+    }
 }

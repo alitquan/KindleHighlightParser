@@ -137,6 +137,11 @@ std::string kList::returnTitle() const {
     return head->getTitle();
 }
 
+        
+std::string kList::returnDetails() const {
+    return details;
+}
+
 kNode* kList::returnHead() {
     return head;
 }
@@ -176,6 +181,7 @@ int kList::returnLength() {
 
 kList kList::sort() {
     kList temp = kList(*this);
+    temp.details= "This list has been sorted.";
     
     std::vector<kList> halves = temp.splitList(); 
     kList half1 = halves[0];

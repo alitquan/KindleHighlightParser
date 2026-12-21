@@ -9,7 +9,6 @@ void AppInterface::addLot(kLot* new_lot) {
     collections.push_back(new_lot);
 } 
 
-
 void AppInterface::listLots() {
     for (kLot* lot: collections) {
         lot->listData();
@@ -49,6 +48,11 @@ std::string AppInterface::getCurrentList() {
     return currentList->returnTitle(); 
 } 
 
+kList* AppInterface::getCurrentListPtr() {
+    return currentList; 
+
+} 
+
 void AppInterface::getAvailableLists() {
     if (currentLot == nullptr) {
         throw std::runtime_error("No lot has been loaded yet. Use the command 'load' to load a lot first.");
@@ -64,11 +68,37 @@ kList* AppInterface::loadList(std::string targetList) {
     return currentList;
 }
 
-std::vector<kList*>& AppInterface::storeList (kList* target) {
+kList* AppInterface::loadList(int id) {
+    currentList = currentLot->getList(id);
+    return currentList;
+}
+
+std::vector<kList*>& AppInterface::storeModifiedList(kList* target) {
     modifiedLists.push_back(target);
     return modifiedLists; 
 }
 
+void AppInterface::getModifiedLists() {
+    if (modifiedLists.size() <= 0) {
+        throw std::runtime_error("No work has been done.");
+    }
+    else {
+        for (int i = 0; i < modifiedLists.size(); i++) {
+            std::cout << "    " << i << "    " << modifiedLists[i] << "    " << modifiedLists[i]->returnDetails();
+        }
+
+    }
+}
+
+
+kList* AppInterface::getModifiedListPtr() {
+    // TODO create a pointer in AppInterface and have the user select it. Maybe as default only you have it such that it selects the first modified list 
+    if (modifiedLists.size() > 0) {
+        return modifiedLists[0];
+    } 
+
+    throw std::runtime_error("Nothing has been modified yet" );
+}
 
 kLot* AppInterface::loadLot(std::string id) {
     for (kLot* lot : collections) {
@@ -110,6 +140,8 @@ void AppInterface::exportList(kList* choice) {
         return;
     }
 
+    outfile << "Title: " << title << std::endl;
+
     //skip the sentinel node 
     iterator = iterator->getNext();
 
@@ -130,17 +162,6 @@ void AppInterface::print(std::string message) {
     std::cout << std::endl; 
     std::cout << std::endl; 
 } 
-
-
-
-
-
-
-
-
-
-
-
 
 
 

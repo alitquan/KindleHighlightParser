@@ -391,5 +391,5 @@ int test9() {
 int main() {
     // test7();
     // test8();
-    // test6();
+    test6();
 }

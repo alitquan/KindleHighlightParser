@@ -44,6 +44,7 @@ kList* kLot::addList(std::string title) {
     return new_list;
 }
 
+
 kList* kLot::getList(std::string title) {
     for (kList* book_list : klists) {
         if (book_list->returnTitle() == title) {
@@ -55,12 +56,17 @@ kList* kLot::getList(std::string title) {
 
 // diagnostic
 void kLot::printTitles() { 
+    int titlePos = 0;
     std::cout << std::endl; 
     std::cout << "------ getBooks() START ------" << std::endl; 
-    std::cout << "----count()--->" << numTitles << std::endl; 
+    std::cout << "Number of Titles : "<< numTitles << std::endl; 
+    int count; 
+
     for (kList* book_list : klists) {
-        std::cout << "getBooks(): " << book_list->returnTitle() << std::endl; 
+        std::cout << "    " << titlePos << "   " << book_list->returnTitle() << std::endl; 
+        titlePos++;
     }
+
     std::cout << "------ getBooks() END ------" << std::endl; 
     std::cout << std::endl; 
 } 

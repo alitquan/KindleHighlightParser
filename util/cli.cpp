@@ -82,89 +82,53 @@ int cli::runcli() {
 
         std::string root_command = tokens[0];
 
-
-        if (command == "exit") {
-            break;
-        }
-
-        // show current value of something 
-        if (root_command == "show") {
-            if (tokens.size() < 2 ) {
-                std::cout <<"available options: " << std::endl; 
-                std::cout << helpList << "lot" << std::endl;
-                std::cout << helpList << "lots" << std::endl;
-                std::cout << helpList << "list" << std::endl;
+        try {
+            if (command == "exit") {
+                break;
             }
-            else {
-                std::string firstArg = tokens[1];
-                if (firstArg == "lot" || firstArg == "lots") {
-                    std::cout << "Current Loaded Lot: " << interface->getCurrentLot() << std::endl;
-                }
-                else if (firstArg == "list") {
-                    std::cout << "Gettin current list: " << std::endl;
-                    std::cout << (interface->getCurrentList()) << std::endl;
+
+            // show current value of something 
+            if (root_command == "show") {
+                if (tokens.size() >= 2) {
+                    showCli(tokens[1]);
                 }
                 else {
-                    std::cout << "see runcli -- firstArg == list" << std::endl; 
-
+                    showCli("");
                 } 
+            }
 
-
-            }
-        }
-
-        // list these items if possible 
-        if (root_command == "list") {
-            if (tokens.size() >= 2) {
-                listCli(tokens[1]);
-            }
-            else { 
-                std::cout << "You need at least 1 argument" << std::endl;
-            }
-        } 
-        if (root_command == "load") { 
-            if (tokens.size() < 2 ){
-                std::cout << std::endl;
-                std::cout <<"available options: " << std::endl; 
-                std::cout << helpList << "lot" << std::endl;
-                std::cout << helpList << "lots" << std::endl;
-                std::cout << helpList << "list" << std::endl;
-            }
-            else {
-                std::string firstArg = tokens[1];
-                if (firstArg == "list") {
-                    if (tokens.size() < 3 ){
-                        std::cout <<"You need more args " << std::endl; 
-                        continue;
-                        
-                    }
-                    std::string selectedList = tokens[2];
-                    interface->loadList(selectedList);
+            // list these items if possible 
+            else if (root_command == "list") {
+                if (tokens.size() >= 2) {
+                    listCli(tokens[1]);
                 }
-                else if (firstArg == "lot") {
-                    if (tokens.size() < 3) {
-                        std::cout <<"You need more args " << std::endl; 
-                        continue;
-                    }
-                    std::string selectedLot = tokens[2];
-                    interface->loadLot(selectedLot);
-                    std::cout << "Lot " << selectedLot<< " has been loaded." << std::endl;
+                else { 
+                    listCli("");
                 }
+            } 
+            else if (root_command == "load") { 
+               loadCli(tokens); 
+            } 
+            else if(root_command == "sort") {
+                if (interface->isListLoaded())  {
+                    sortListCli();
+                } 
                 else {
-                    std::cout << "Invalid option " << std::endl;
+                    std::cout << "Select a list first using the 'select' command" << std::endl;
                 }
             }
-        } 
-        if(root_command == "sort") {
-            if (interface->isListLoaded())  {
-                sortListCli();
+            else if (command == "help" || command == "?") {
+                helpCli();
             } 
             else {
-                std::cout << "Select a list first using the 'select' command" << std::endl;
-            }
+                std::cout << std::endl << "Type 'help' for available commands" << std::endl; 
+
+            } 
+
+
         }
-        if (command == "help" || command == "?") {
-            helpCli();
+        catch (const std::exception& e) {
+            interface->print(e.what());
         } 
 
     }
@@ -172,22 +136,115 @@ int cli::runcli() {
     return 0;
 }
 
+void cli::showCli(const std::string& arg1) {
+    if (arg1.empty()) {
+        std::cout << "Available options:" << std::endl;
+        std::cout << helpList << "lot" << std::endl;
+        std::cout << helpList << "lots" << std::endl;
+        std::cout << helpList << "list" << std::endl;
+    }
+    else if (arg1 == "lot" || arg1 == "lots") {
+        try {
+            std::string id = interface->getCurrentLot();
+            interface->print("Current Loaded Lot: " + id);
+        }
+        catch (const std::exception& e) {
+            interface->print(e.what());
+        }
+        
+    }
+    else if (arg1 == "list") {
+        try {
+            std::string id = interface->getCurrentList();
+            interface->print("Current Loaded list: " + id);
+        }
+        catch (const std::exception& e) {
+            interface->print(e.what());
+        }
+    }
+    else {
+        std::cout << "Invalid show option." << std::endl;
+    }
+}
+
+void cli::loadCli(const std::vector<std::string>& tokens) {
+    if (tokens.size() < 2) {
+        std::cout << "\nAvailable options:" << std::endl;
+        std::cout << helpList << "lot" << std::endl;
+        std::cout << helpList << "list" << std::endl;
+        return;
+    }
+
+    const std::string& firstArg = tokens[1];
+
+    if (firstArg == "list") {
+        if (tokens.size() < 3) {
+            interface->print("Usage: load list <title>");
+            return;
+        }
+
+        const std::string& selectedList = tokens[2];
+
+        interface->loadList(selectedList);
+
+        if (!interface->isListLoaded()) {
+            interface->print("Invalid list name. Current list is null.");
+        }
+    }
+    else if (firstArg == "lot") {
+        if (tokens.size() < 3) {
+            interface->print("Usage: load lot <id>");
+            return;
+        }
+
+        const std::string& selectedLot = tokens[2];
+
+        interface->loadLot(selectedLot);
+
+        interface->print("Lot " + selectedLot + " has been loaded.");
+    }
+    else {
+        interface->print("Invalid load option.");
+    }
+}
+
 void cli::sortListCli() {
     std::cout << "sortListCli() was called" << std::endl;
+    if (interface->isListLoaded() == true) {
+        std::cout << "Implement sorting next. " << std::endl; 
+    } 
+    else {
+        std::cout << std::endl << "Select a list first. Hint: use the 'help' and 'load' commands for more info." << std::endl; 
+
+    }
 }
 
 void cli::listCli(std::string arg1) {
-    if (arg1 == "lot") {
-        std::cout << "Getting available lots .." << std::endl;
-        interface->getAvailableLots();
+    try { 
+        if (arg1 == "") {
+            std::cout << std::endl;
+            std::cout << "You did not enter an argument. Here are your options." << std::endl;
+            std::cout << "       list" << std::endl;
+            std::cout << "       lot" << std::endl;
+            std::cout << std::endl;
+
+        }
+        else if (arg1 == "lot") {
+            std::cout << "Getting available lots .." << std::endl;
+            interface->getAvailableLots();
+        }
+        else if (arg1 == "list") {
+            std::cout << "Getting available lists .." << std::endl;
+            interface->getAvailableLists();
+        }
+        else {
+            std::cout << "operation not supported" << std::endl;
+        }
     }
-    else if (arg1 == "list") {
-        std::cout << "Getting available lists .." << std::endl;
-        interface->getAvailableLists();
+    catch (const std::exception& e) {
+        interface->print(e.what());
     }
-    else {
-        std::cout << "operation not supported" << std::endl;
-    } 
+
 
 }
 

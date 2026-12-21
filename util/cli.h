@@ -15,9 +15,10 @@ class cli {
     public:
         cli(AppInterface* target); 
         int runcli();
+        void loadCli(const std::vector<std::string>& tokens);
         void listCli(std::string arg1);
         void sortListCli();
-
+        void showCli(const std::string& arg1);
 };
 #endif
 

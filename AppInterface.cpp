@@ -30,15 +30,33 @@ bool AppInterface::isListLoaded() {
 }
 
 std::string AppInterface::getCurrentLot() {
+    std::cout << "Entering getCurrentLot()" << std::endl;
+    std::cout << "currentLot address: " << currentLot << std::endl;
+    if (currentLot == nullptr) {
+        throw std::runtime_error("No lot has been selected yet.");
+    }
     return currentLot->returnID(); 
 } 
 
 std::string AppInterface::getCurrentList() {
+    if (currentLot== nullptr) {
+        throw std::runtime_error("No lot been selected yet.");
+    }
+
+    if (currentList == nullptr) { 
+        throw std::runtime_error("No list has been selected yet.");
+    } 
     return currentList->returnTitle(); 
 } 
 
 void AppInterface::getAvailableLists() {
-    currentLot->printTitles();
+    if (currentLot == nullptr) {
+        throw std::runtime_error("No lot has been loaded yet. Use the command 'load' to load a lot first.");
+    }
+    else {
+        print ("These are the available titles in your current lot: ");
+        currentLot->printTitles();
+    }
 } 
 
 kList* AppInterface::loadList(std::string targetList) {
@@ -46,17 +64,23 @@ kList* AppInterface::loadList(std::string targetList) {
     return currentList;
 }
 
+std::vector<kList*>& AppInterface::storeList (kList* target) {
+    modifiedLists.push_back(target);
+    return modifiedLists; 
+}
+
+
 kLot* AppInterface::loadLot(std::string id) {
-    kLot* retVal;
-    for (kLot* lot: collections) {
+    for (kLot* lot : collections) {
         if (lot->checkID(id)) {
-            retVal = lot;
-            currentLot = retVal;
-            return retVal;
+            currentLot = lot;
+            currentList = nullptr;
+
+            return currentLot;
         }
     }
-    return retVal;
-} 
+    throw std::runtime_error("Lot not found: " + id);
+}
 
 int createFile(std::string filename) { 
     std::cout << "This is my name: " << filename << std::endl;
@@ -71,7 +95,7 @@ void AppInterface::exportList(kList* choice) {
     kNode* iterator = choice->returnHead();
 
     if (iterator == nullptr) {
-        std::cout << "The list is empty" << "\n";
+        print ("The list is empty");
         return;
     }
 
@@ -99,6 +123,13 @@ void AppInterface::exportList(kList* choice) {
     }
 
 }
+
+void AppInterface::print(std::string message) {
+    std::cout << std::endl; 
+    std::cout << message; 
+    std::cout << std::endl; 
+    std::cout << std::endl; 
+} 
 
 
 

@@ -15,7 +15,7 @@ class AppInterface {
         std::vector<kLot*> collections; 
         kLot* currentLot = nullptr;
         kList* currentList = nullptr;
-        kList* modifiedList = nullptr;
+        std::vector<kList*> modifiedLists;
 
 
     public:
@@ -25,11 +25,13 @@ class AppInterface {
         void getAvailableLists(); 
         void getAvailableLots(); 
         bool isListLoaded();
+        std::vector<kList*>& storeList (kList* target);
         void addLot(kLot* new_lot);
         kLot* loadLot(std::string id);
         kList* loadList(std::string id);
         std::vector<kNode*> sortList(std::string id);
         int createFile(std::string filename);
         static void exportList(kList* choice); 
+        static void print(std::string message);
 };
 #endif 

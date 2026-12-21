@@ -30,8 +30,6 @@ class kLot {
         kList* getList(std::string); 
         // getting the output of quotes for each book
         void traverseList(int); 
-        // TODO: helper method -- find index of kLot that contains a list for the specified book
-        // first do linear then binary. Make binary a different method
         void locateList(std::string); 
         void printTitles();
         void printLists();

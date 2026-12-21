@@ -7,13 +7,6 @@
 #include "util/cli.h"
 #include "AppInterface.h"
 
-int createFile(std::string filename) { 
-    std::cout << "This is my name: " << filename << std::endl;
-    std::ofstream MyFile(filename);
-    MyFile << "naruto singh";
-    MyFile.close();
-    return 0;
-} 
 
 kLot readFile(std::string filename) {
     int lineNumber = 0;
@@ -189,11 +182,11 @@ kLot readFile(std::string filename) {
 } 
 
 
-int test1() {
-    createFile("shawndaty.txt");
-    readFile("shawndaty.txt"); 
-    return 0;
-}
+// int test1() {
+//     createFile("shawndaty.txt");
+//     readFile("shawndaty.txt"); 
+//     return 0;
+// }
 
 int test2() {
     readFile("sample.txt");
@@ -377,12 +370,26 @@ int test8() {
     std::cout << "\nMERGE SORT TEST: "
               << (passed ? "PASS" : "FAIL") << std::endl;
 
+    kList* retList = & sorted;
+    AppInterface::exportList(retList);
+
     return passed ? 0 : 1;
 }
 
 
+int test9() {
+    AppInterface app;
+    kLot one = readFile("tests/clippings1.txt");
+    app.addLot(&one);
+    // app.listLots();
+    cli terminal = cli(&app);
+    terminal.runcli();
+    return 0;
+}
+
+
 int main() {
-    test7();
-    test8();
+    // test7();
+    // test8();
     // test6();
 }

@@ -39,6 +39,9 @@ class kNode {
     // return the title of the book
     std::string getTitle() const; 
 
+    // return a string with the location of the page
+    std::string getLocPage() const; 
+
     // return entire thing
     std::string getAll() const; 
 };

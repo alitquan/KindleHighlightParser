@@ -69,6 +69,17 @@ std::string kNode::getTitle() const {
     return title; 
 } 
 
+std::string kNode::getLocPage() const {
+    std::string retVal; 
+    if (!page.empty()) {
+        retVal += page + "\n";
+    }
+    if (!loc.empty()) {
+        retVal += loc + "\n";
+    }
+    return retVal;
+}
+
 std::string kNode::getAll() const {
     std::string retString; 
 

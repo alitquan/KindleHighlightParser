@@ -4,3 +4,4 @@ extract
 .extract
 .old
 *.vim
+exports/*

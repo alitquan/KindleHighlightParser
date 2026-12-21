@@ -5,6 +5,9 @@
 #include "ds/kList.h"
 #include "ds/kNode.h"
 #include <vector>  
+#include <iostream>
+#include <fstream>
+#include <string> 
 
 class AppInterface {
 
@@ -12,6 +15,7 @@ class AppInterface {
         std::vector<kLot*> collections; 
         kLot* currentLot = nullptr;
         kList* currentList = nullptr;
+        kList* modifiedList = nullptr;
 
 
     public:
@@ -25,6 +29,7 @@ class AppInterface {
         kLot* loadLot(std::string id);
         kList* loadList(std::string id);
         std::vector<kNode*> sortList(std::string id);
-
+        int createFile(std::string filename);
+        static void exportList(kList* choice); 
 };
 #endif 
